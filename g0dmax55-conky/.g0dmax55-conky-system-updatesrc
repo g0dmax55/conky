@@ -41,5 +41,5 @@ conky.config = {
 }
 
 conky.text = [[
-${execpi 60 /home/g0dmax55/conky/g0dmax55-conky/scripts/system_updates.sh}
+${execpi 60 ~/conky/g0dmax55-conky/scripts/system_updates.sh}
 ]]

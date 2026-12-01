@@ -43,7 +43,7 @@ conky.config = {
     color1 = '999999', -- Grey (Labels/Brackets/Rest)
     color2 = '00FFFF', -- Cyan (Numbers/Values/Bars)
     color6 = 'FF0000', -- Red (Tree Structure)
-    lua_load = '/home/g0dmax55/conky/g0dmax55-conky/scripts/fan_bar.lua /home/g0dmax55/conky/g0dmax55-conky/scripts/amd_gpu.lua',
+    lua_load = '~/conky/g0dmax55-conky/scripts/fan_bar.lua ~/conky/g0dmax55-conky/scripts/amd_gpu.lua',
 }
 
 conky.text = [[
@@ -53,7 +53,7 @@ ${alignr}${offset -10}${color6}[${color2}${execi 600 whoami}${color6}]${color} $
 ${alignr}${offset -10}${color6}[${color2}${execi 600 printenv XDG_CURRENT_DESKTOP | cut -d: -f1}${color6}]${color} ${color1}desktop${color} ${color6}─┤${color}
 ${alignr}${offset -10}${color6}[${color2}${execi 600 awk -F'"' '/^NAME=/ {print $2}' /etc/os-release}${color6}]${color} ${color6}[${color2}$machine${color6}]${color} ${color1}os/arch${color} ${color6}─┤${color}
 ${alignr}${offset -10}${color6}[${color2}$uptime${color6}]${color} ${color1}uptime${color} ${color6}─┤${color}
-${if_up wlp3s0}${alignr}${offset -10}${color6}[${color2}${wireless_essid wlp3s0}${color6}]${color} ${color6}[${color2}${execi 3600 cat /sys/class/net/wlp3s0/address}${color6}]${color} ${color6}[${color2}${addr wlp3s0}${color6}]${color} ${color6}[${color2}${execi 600 /home/g0dmax55/conky/g0dmax55-conky/scripts/get_public_ip.sh}${color6}]${color} ${color1}ip${color} ${color2}${wireless_link_bar 5,50 wlp3s0}${color} ${color6}[${color2}${wireless_link_qual_perc wlp3s0}%${color6}]${color} ${color1}wifi${color} ${color6}─┤${color}${else}${alignr}${offset -10}${color6}[${color2}Wired Connection${color6}]${color} ${color6}[${color2}${execi 3600 cat /sys/class/net/enp2s0/address}${color6}]${color} ${color6}[${color2}${addr enp2s0}${color6}]${color} ${color6}[${color2}${execi 600 /home/g0dmax55/conky/g0dmax55-conky/scripts/get_public_ip.sh}${color6}]${color} ${color1}ip${color} ${color6}[${color2}LINK${color6}]${color} ${color1}eth${color} ${color6}─┤${color}${endif}
+${if_up wlp3s0}${alignr}${offset -10}${color6}[${color2}${wireless_essid wlp3s0}${color6}]${color} ${color6}[${color2}${execi 3600 cat /sys/class/net/wlp3s0/address}${color6}]${color} ${color6}[${color2}${addr wlp3s0}${color6}]${color} ${color6}[${color2}${execi 600 ~/conky/g0dmax55-conky/scripts/get_public_ip.sh}${color6}]${color} ${color1}ip${color} ${color2}${wireless_link_bar 5,50 wlp3s0}${color} ${color6}[${color2}${wireless_link_qual_perc wlp3s0}%${color6}]${color} ${color1}wifi${color} ${color6}─┤${color}${else}${alignr}${offset -10}${color6}[${color2}Wired Connection${color6}]${color} ${color6}[${color2}${execi 3600 cat /sys/class/net/enp2s0/address}${color6}]${color} ${color6}[${color2}${addr enp2s0}${color6}]${color} ${color6}[${color2}${execi 600 ~/conky/g0dmax55-conky/scripts/get_public_ip.sh}${color6}]${color} ${color1}ip${color} ${color6}[${color2}LINK${color6}]${color} ${color1}eth${color} ${color6}─┤${color}${endif}
 ${alignr}${offset -10}${color6}│${color}
 ${alignr}${offset -10}${color1}system${color} ${color6}─┤${color}
 ${alignr}${offset -10}${color1}cpu${color} ${color6}─┤    │${color}

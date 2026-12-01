@@ -41,5 +41,5 @@ conky.config = {
 }
 
 conky.text = [[
-${execpi 2 /home/g0dmax55/conky/g0dmax55-conky/scripts/netstat_radar.sh}
+${execpi 2 ~/conky/g0dmax55-conky/scripts/netstat_radar.sh}
 ]]

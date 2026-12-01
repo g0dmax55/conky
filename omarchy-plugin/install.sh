@@ -9,7 +9,7 @@ SRC="$REPO/omarchy-plugin/g0dmax55.dashboard"
 DEST="$HOME/.config/omarchy/plugins/g0dmax55.dashboard"
 SHELL_JSON="$HOME/.config/omarchy/shell.json"
 
-if [[ $REPO != "$HOME/conky" ]]; then
+if [[ $REPO != "$HOME/conky" ]]; then  # rc files use ~/conky/...
   echo "Note: the rc files reference $HOME/conky/g0dmax55-conky; clone the repo to ~/conky." >&2
 fi
 
