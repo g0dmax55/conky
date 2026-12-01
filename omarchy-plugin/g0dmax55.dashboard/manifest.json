@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "g0dmax55.dashboard",
+  "name": "Desktop Dashboard",
+  "version": "1.0.0",
+  "author": "g0dmax55",
+  "description": "Wayland-native desktop system dashboard (successor of the g0dmax55 conky setup), drawn on the bottom layer in the Omarchy theme",
+  "kinds": [
+    "service"
+  ],
+  "entryPoints": {
+    "service": "Dashboard.qml"
+  }
+}
