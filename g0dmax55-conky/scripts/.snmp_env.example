@@ -5,6 +5,7 @@ SERVER_IP="your_server_ip_or_hostname"
 SSH_PORT="22"
 USERNAME="your_username"
 PASSWORD="your_password"
+SSH_KEY="~/.ssh/tunnel_key"     # optional: key auth, preferred over PASSWORD
 
 # SNMP Settings
 SNMP_COMMUNITY="public"

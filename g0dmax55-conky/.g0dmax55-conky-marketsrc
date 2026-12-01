@@ -1,7 +1,7 @@
 conky.config = {
     background = true,
     use_xft = true,
-    font = 'monospace:pixelsize=13',
+    font = 'monospace:pixelsize=14',
     xftalpha = 1,
     update_interval = 60,
     total_run_times = 0,

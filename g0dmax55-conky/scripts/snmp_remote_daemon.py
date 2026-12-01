@@ -40,6 +40,7 @@ def read_env():
         "SSH_PORT": "22",
         "USERNAME": "",
         "PASSWORD": "",
+        "SSH_KEY": "",
         "SNMP_COMMUNITY": "public",
         "SNMP_VERSION": "2c",
         "IF_NAME": "eth0",
@@ -143,7 +144,11 @@ def start_tunnel(env):
         f"{env['USERNAME']}@{env['SERVER_IP']}"
     ]
 
-    if env.get("PASSWORD"):
+    key = os.path.expanduser(env.get("SSH_KEY", ""))
+    if key and os.path.exists(key):
+        # Key auth (the server only accepts public keys); never prompt.
+        ssh_cmd[1:1] = ["-i", key, "-o", "IdentitiesOnly=yes", "-o", "BatchMode=yes"]
+    elif env.get("PASSWORD"):
         ssh_cmd = ["sshpass", "-p", env["PASSWORD"]] + ssh_cmd
 
     try:

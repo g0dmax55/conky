@@ -1,7 +1,8 @@
 conky.config = {
     background = true,
     use_xft = true,
-    font = 'monospace:pixelsize=13',
+    font = 'monospace:pixelsize=14',
+    fill_height = true,   -- dashboard: stretch top to bottom
     xftalpha = 1,
     update_interval = 2.0,
     total_run_times = 0,
@@ -59,6 +60,7 @@ ${alignr}${offset -10}${color1}cpu${color} ${color6}─┤    │${color}
 ${alignr}${offset -10}${color6}[${color2}${execi 600 cat /proc/cpuinfo | grep "model name" | head -1 | cut -d':' -f2 | sed 's/^[ \t]*//'}${color6}]${color} ${color1}name${color} ${color6}─┤    │    │${color}
 ${alignr}${offset -10}${color6}[${color2}${freq_g}GHz${color6}]${color} ${color1}clock${color} ${color6}─┤    │    │${color}
 ${alignr}${offset -10}${color2}${cpubar 7,100} ${color6}[${if_match ${cpu cpu0}>80}${color6}${else}${color2}${endif}${cpu cpu0}%${color6}]${color} ${color1}used${color} ${color6}─┤    │    │${color}
+${alignr}${offset -10}${color6}┌────┤    │    │${color}
 ${alignr}${offset -10}${color6}[${color2}${cpu cpu1}%${color6}]${color} ${color1}C01${color} ${color6}[${color2}${cpu cpu2}%${color6}]${color} ${color1}C02${color} ${color6}[${color2}${cpu cpu3}%${color6}]${color} ${color1}C03${color} ${color6}[${color2}${cpu cpu4}%${color6}]${color} ${color1}C04${color} ${color6}─┤    │    │    │${color}
 ${alignr}${offset -10}${color6}[${color2}${cpu cpu5}%${color6}]${color} ${color1}C05${color} ${color6}[${color2}${cpu cpu6}%${color6}]${color} ${color1}C06${color} ${color6}[${color2}${cpu cpu7}%${color6}]${color} ${color1}C07${color} ${color6}[${color2}${cpu cpu8}%${color6}]${color} ${color1}C08${color} ${color6}─┤    │    │    │${color}
 ${alignr}${offset -10}${color6}[${color2}${cpu cpu9}%${color6}]${color} ${color1}C09${color} ${color6}[${color2}${cpu cpu10}%${color6}]${color} ${color1}C10${color} ${color6}[${color2}${cpu cpu11}%${color6}]${color} ${color1}C11${color} ${color6}[${color2}${cpu cpu12}%${color6}]${color} ${color1}C12${color} ${color6}─┤    │    │    │${color}
@@ -68,6 +70,7 @@ ${alignr}${offset -10}${color6}[${color2}${freq 1}${color6}]${color} ${color1}C0
 ${alignr}${offset -10}${color6}[${color2}${freq 5}${color6}]${color} ${color1}C05${color} ${color6}[${color2}${freq 6}${color6}]${color} ${color1}C06${color} ${color6}[${color2}${freq 7}${color6}]${color} ${color1}C07${color} ${color6}[${color2}${freq 8}${color6}]${color} ${color1}C08${color} ${color6}─┤    │    │    │${color}
 ${alignr}${offset -10}${color6}[${color2}${freq 9}${color6}]${color} ${color1}C09${color} ${color6}[${color2}${freq 10}${color6}]${color} ${color1}C10${color} ${color6}[${color2}${freq 11}${color6}]${color} ${color1}C11${color} ${color6}[${color2}${freq 12}${color6}]${color} ${color1}C12${color} ${color6}─┤    │    │    │${color}
 ${alignr}${offset -10}${color6}[${color2}${freq 13}${color6}]${color} ${color1}C13${color} ${color6}[${color2}${freq 14}${color6}]${color} ${color1}C14${color} ${color6}[${color2}${freq 15}${color6}]${color} ${color1}C15${color} ${color6}[${color2}${freq 16}${color6}]${color} ${color1}C16${color} ${color6}─┘    │    │    │${color}
+${alignr}${offset -10}${color6}│    │    │${color}
 ${alignr}${offset -10}${color6}[${color2}$loadavg${color6}]${color} ${color1}load${color} ${color6}─┤    │    │${color}
 ${alignr}${offset -10}${color1}top${color} ${color6}─┘    │    │${color}
 ${alignr}${offset -10}${color6}[${color1}${top name 1}${color} ${color2}${top cpu 1}${color6}]${color} ${color6}[${color1}${top name 2}${color} ${color2}${top cpu 2}${color6}]${color} ${color6}─┤         │    │${color}
@@ -77,15 +80,19 @@ ${alignr}${offset -10}${color6}[${color1}${top name 7}${color} ${color2}${top cp
 ${alignr}${offset -10}${color6}[${color1}${top name 9}${color} ${color2}${top cpu 9}${color6}]${color} ${color6}[${color1}${top name 10}${color} ${color2}${top cpu 10}${color6}]${color} ${color6}─┘         │    │${color}
 ${alignr}${offset -10}${color1}gpu${color} ${color6}─┤    │${color}
 ${alignr}${offset -10}${color1}amd${color} ${color6}─┤    │    │${color}
+${alignr}${offset -10}${color6}┌────┤    │    │${color}
 ${alignr}${offset -10}${color6}[${color2}Radeon Vega Mobile (Renoir)${color6}]${color} ${color1}name${color} ${color6}─┤    │    │    │${color}
 ${alignr}${offset -10}${color2}${lua_bar 7,100 conky_amd_vram_percent} ${color6}[${color2}${lua conky_amd_vram_percent}%${color6}]${color} ${color6}[${color2}${lua conky_amd_vram_used}${color}/${color2}${lua conky_amd_vram_total}MB${color6}]${color} ${color1}vram${color} ${color6}─┤    │    │    │${color}
 ${alignr}${offset -10}${color2}${lua_bar 7,100 conky_amd_gpu_percent} ${color6}[${color2}${lua conky_amd_gpu_percent}%${color6}]${color} ${color1}used${color} ${color6}─┘    │    │    │${color}
+${alignr}${offset -10}${color6}│    │    │${color}
 ${alignr}${offset -10}${color1}nvidia${color} ${color6}─┘    │    │${color}
+${alignr}${offset -10}${color6}┌────┘    │    │${color}
 ${alignr}${offset -10}${color6}[${color2}GeForce GTX 1650 Mobile${color6}]${color} ${color1}name${color} ${color6}─┤         │    │${color}
 ${alignr}${offset -10}${color2}${nvidiabar 7,100 memutil} ${color6}[${color2}${nvidia memutil}%${color6}]${color} ${color6}[${color2}${nvidia memused}${color}/${color2}${nvidia memmax}MB${color6}]${color} ${color1}vram${color} ${color6}─┤         │    │${color}
 ${alignr}${offset -10}${color2}${nvidiabar 7,100 gpuutil} ${color6}[${color2}${nvidia gpuutil}%${color6}]${color} ${color1}used${color} ${color6}─┘         │    │${color}
+${alignr}${offset -10}${color6}│    │${color}
 ${alignr}${offset -10}${color1}ram${color} ${color6}─┤    │${color}
-${alignr}${offset -10}${color6}[${color2}$mem${color}/${color2}$memmax${color6}]${color} ${color6}[${color2}${execi 2 sensors jc42-i2c-2-18 | grep "temp1" | awk '{print $2}' | tr -d '+'}${color}°C${color6}]${color} ${color1}total${color} ${color6}─┤    │    │${color}
+${alignr}${offset -10}${color6}[${color2}$mem${color}/${color2}$memmax${color6}]${color} ${color6}[${color2}${execi 10 sensors jc42-i2c-*-18 | grep "temp1" | awk '{print $2}' | tr -d '+°C'}${color}°C${color6}]${color} ${color1}total${color} ${color6}─┤    │    │${color}
 ${alignr}${offset -10}${color2}${membar 7,100} ${color6}[${if_match $memperc>80}${color6}${else}${color2}${endif}$memperc%${color6}]${color} ${color1}used${color} ${color6}─┤    │    │${color}
 ${alignr}${offset -10}${color1}top${color} ${color6}─┘    │    │${color}
 ${alignr}${offset -10}${color6}[${color1}${top_mem name 1}${color} ${color2}${top_mem mem 1}${color6}]${color} ${color6}[${color1}${top_mem name 2}${color} ${color2}${top_mem mem 2}${color6}]${color} ${color6}─┤         │    │${color}

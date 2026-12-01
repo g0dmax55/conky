@@ -11,7 +11,7 @@ C1="\${color1}"  # Grey - Text
 CR="\${color}"   # Reset
 
 # FIXED SLOT COUNTS
-TCP_SLOTS=23
+TCP_SLOTS=30
 UDP_SLOTS=4
 LISTEN_SLOTS=14
 ROUTE_SLOTS=6
