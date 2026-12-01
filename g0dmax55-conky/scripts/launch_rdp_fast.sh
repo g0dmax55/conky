@@ -4,19 +4,23 @@
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 [ -f "$SCRIPT_DIR/.snmp_env" ] && . "$SCRIPT_DIR/.snmp_env"
 RDP_PASS="${RDP_PASSWORD:-$PASSWORD}"
+: "${SERVER_IP:?set SERVER_IP in .snmp_env}" "${USERNAME:?set USERNAME in .snmp_env}"
+SSH_PORT="${SSH_PORT:-22}"
+SSH_KEY_OPT=()
+[ -n "$SSH_KEY" ] && SSH_KEY_OPT=(-i "${SSH_KEY/#\~/$HOME}" -o IdentitiesOnly=yes)
 # High-Performance FreeRDP Launcher for VPS
 
 # Ensure local SSH tunnel is up if needed
 if ! nc -z 127.0.0.1 3389 2>/dev/null; then
     echo "Starting SSH tunnel on port 3389..."
-    ssh -p 2222 -N -f -L 3389:127.0.0.1:3389 USERNAME_REMOVED@SERVER_IP_REMOVED
+    ssh "${SSH_KEY_OPT[@]}" -p "$SSH_PORT" -N -f -L 3389:127.0.0.1:3389 "$USERNAME@$SERVER_IP"
     sleep 1
 fi
 
 echo "Launching optimized FreeRDP (Hardware GDI + RemoteFX + AVC444)..."
 exec "$(command -v xfreerdp || command -v xfreerdp3)" \
   /v:127.0.0.1:3389 \
-  /u:USERNAME_REMOVED \
+  "/u:$USERNAME" \
   ${RDP_PASS:+"/p:$RDP_PASS"} \
   /network:auto \
   /rfx \
